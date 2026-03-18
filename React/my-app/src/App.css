@@ -56,21 +56,94 @@ body {
   overflow: hidden;
 }
 
-/* Header */
-.todo-header {
-  margin-bottom: 24px;
+/* New Top Navigation */
+.top-nav {
   display: flex;
   justify-content: space-between;
-  align-items: flex-end;
+  align-items: center;
+  margin-bottom: 32px;
 }
 
-.todo-header h1 {
-  margin: 0;
-  font-size: 1.5rem; /* Smaller, matches "To-do list" header in design */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: #111827;
+  letter-spacing: -0.5px;
+}
+
+.logo svg {
+  color: var(--primary);
+}
+
+.icon-cluster {
+  display: flex;
+  gap: 12px;
+}
+
+.nav-icon {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid #e2e8f0;
+  background: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #64748b;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.nav-icon:hover {
+  background: #f8fafc;
+  color: var(--primary);
+}
+
+/* New Hero Header */
+.hero-header {
+  margin-bottom: 24px;
+}
+
+.hero-header h1 {
+  font-size: 2rem;
   font-weight: 700;
-  color: var(--text-main);
+  color: #111827;
+  line-height: 1.3;
+  margin: 0;
+  letter-spacing: -0.02em;
 }
 
+.task-count-badge {
+  display: inline-block;
+  background: var(--primary);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-weight: 800;
+  /* Rotate slightly for fun like the Dribbble design */
+  transform: rotate(-3deg);
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+}
+
+.wave-emoji {
+  display: inline-block;
+  animation: wave 2.5s infinite;
+  transform-origin: 70% 70%;
+}
+
+@keyframes wave {
+  0% { transform: rotate( 0.0deg) }
+  10% { transform: rotate(14.0deg) }
+  20% { transform: rotate(-8.0deg) }
+  30% { transform: rotate(14.0deg) }
+  40% { transform: rotate(-4.0deg) }
+  50% { transform: rotate(10.0deg) }
+  60% { transform: rotate( 0.0deg) }
+  100% { transform: rotate( 0.0deg) }
+}
 .task-stats {
   display: flex;
   gap: 8px;
@@ -347,36 +420,100 @@ body {
 }
 
 .task-time {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin: 0 0 12px 0;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.task-meta-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.task-meta-item {
   display: flex;
   align-items: center;
-  gap: 6px;
-  color: #9ca3af;
-  font-size: 0.8rem;
-  font-weight: 500;
-}
-
-/* Edit Input */
-.task-edit-input {
-  flex: 1;
-  background: var(--bg-surface-hover);
-  border: 2px solid var(--primary);
-  border-radius: 8px;
-  color: var(--text-main);
-  font-size: 1.05rem;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: #94a3b8;
   font-weight: 600;
-  padding: 4px 8px;
-  outline: none;
-  width: 100%;
 }
 
-/* Actions (Edit/Delete) */
+.task-meta-item .truncate {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 200px;
+}
+
+/* Action Row */
 .task-actions-row {
   display: flex;
-  justify-content: flex-end;
+  justify-content: space-between;
+  align-items: center;
+  padding-left: 56px;
+  margin-top: 4px;
+}
+
+/* New "Drag to mark done" simulated button */
+.task-drag-btn {
+  display: flex;
+  align-items: center;
+  background: var(--primary);
+  border: none;
+  border-radius: 30px;
+  padding: 4px;
+  padding-right: 20px;
+  color: white;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.25);
+}
+
+.task-drag-btn:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 16px rgba(29, 78, 216, 0.35);
+}
+
+.task-drag-btn:active {
+  transform: scale(0.98);
+}
+
+.task-drag-btn.completed {
+  background: var(--bg-success);
+  color: #059669;
+  box-shadow: none;
+}
+
+.drag-knob {
+  width: 36px;
+  height: 36px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 12px;
+  transition: all 0.2s ease;
+}
+
+.task-drag-btn.completed .drag-knob {
+  background: #10b981;
+  color: white;
+}
+
+.drag-text {
+  letter-spacing: 0.2px;
+}
+
+.right-actions {
+  display: flex;
   gap: 8px;
-  padding-top: 8px;
-  border-top: 1px solid #f1f5f9;
-  margin-top: 8px;
 }
 
 .action-btn {
@@ -434,5 +571,126 @@ body {
   display: flex;
   gap: 8px;
   box-shadow: 0 10px 30px rgba(0,0,0,0.1);
-  pointer-events: auto;
+
+/* Bottom Sheet (Task Creation Form) */
+.bottom-sheet {
+  background: var(--bg-surface);
+  border-radius: 32px;
+  padding: 24px;
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.08); /* Shadow above */
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  /* Force it to look like it's pulled up from the bottom */
+  margin: 0 -24px -24px -24px;
+}
+
+.drag-handle {
+  width: 48px;
+  height: 4px;
+  background: #e2e8f0;
+  border-radius: 4px;
+  margin: 0 auto 8px auto;
+}
+
+.sheet-tabs {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+}
+
+.sheet-tab {
+  background: #f8fafc;
+  border: none;
+  border-radius: var(--border-radius-button);
+  padding: 8px 16px;
+  color: #64748b;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+}
+
+.sheet-tab.active {
+  background: rgba(29, 78, 216, 0.1);
+  color: var(--primary);
+}
+
+.sheet-tab svg {
+  color: currentcolor;
+}
+
+.sheet-form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sheet-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.sheet-input {
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 16px;
+  font-size: 0.95rem;
+  color: var(--text-main);
+  outline: none;
+  transition: all 0.2s;
+}
+
+.sheet-input.primary-input {
+  border: 2px solid var(--primary);
+}
+
+.sheet-input::placeholder {
+  color: #94a3b8;
+}
+
+.sheet-attributes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.attr-pill {
+  background: transparent;
+  border: 1px dashed #cbd5e1;
+  color: #64748b;
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.sheet-create-btn {
+  background: var(--primary);
+  color: white;
+  border: none;
+  border-radius: var(--border-radius-button);
+  padding: 16px;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 12px;
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+  transition: transform 0.2s;
+}
+
+.sheet-create-btn:active {
+  transform: scale(0.98);
+}
 }

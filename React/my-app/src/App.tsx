@@ -75,26 +75,59 @@ function App() {
     return true;
   });
 
-  const completedCount = tasks.filter(t => t.completed).length;
-  const activeCount = tasks.length - completedCount;
-
   return (
     <div className="app-container">
       <div className="todo-wrapper">
         
-        {/* Mock Calendar Header to match Dribbble */}
-        <div style={{ marginBottom: '32px' }}>
-          <h1 style={{ fontSize: '2rem', fontWeight: 800, margin: 0, color: '#111827' }}>June <span style={{fontSize: '1rem', color: '#9ca3af'}}>▼</span></h1>
-          <p style={{ margin: '4px 0 0 0', color: '#64748b', fontWeight: 500 }}>2025</p>
+        {/* New Top Navigation Bar */}
+        <div className="top-nav">
+          <div className="logo">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M12 6V18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M6 12H18" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+            </svg>
+            <span>TodoApp</span>
+          </div>
+          <div className="icon-cluster">
+            <button className="nav-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 2V4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 20V22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M4 12H2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M22 12H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M19.07 4.92999L17.66 6.33999" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M6.34003 17.66L4.93003 19.07" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M19.07 19.07L17.66 17.66" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M6.34003 6.33999L4.93003 4.92999" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+            <button className="nav-icon">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 2V4" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M12 20V22" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M4 12H2" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M22 12H20" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M19.07 4.92999L17.66 6.33999" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M6.34003 17.66L4.93003 19.07" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M19.07 19.07L17.66 17.66" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                <path d="M6.34003 6.33999L4.93003 4.92999" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              </svg>
+            </button>
+          </div>
         </div>
 
-        <header className="todo-header">
-          <h1>To-do list</h1>
-          <div className="task-stats">
-            <span className="stat-pill">{activeCount} Pending</span>
-            <span className="stat-pill">{completedCount} Done</span>
-          </div>
-        </header>
+        {/* New Hero Header */}
+        <div className="hero-header">
+          <h1>
+            Let's organize your <br/>
+            <span className="task-count-badge">{tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}</span> today! <span className="wave-emoji">👋</span>
+          </h1>
+        </div>
 
         {alertMessage && (
           <Alert onClose={() => setAlertMessage(null)}>
@@ -154,10 +187,10 @@ function App() {
 
         {/* Floating Add Task Form Area */}
         <div style={{ position: 'absolute', bottom: 0, left: 0, right: 0, padding: '24px', background: 'linear-gradient(to top, var(--bg-app) 70%, transparent)', display: 'flex', flexDirection: 'column', gap: '12px' }}>
-             {completedCount > 0 && filter !== 'active' && (
+             {tasks.filter(t => t.completed).length > 0 && filter !== 'active' && (
               <div style={{textAlign: 'center', marginBottom: '8px'}}>
                  <button className="clear-btn" onClick={clearCompleted}>
-                   Clear {completedCount} completed
+                   Clear {tasks.filter(t => t.completed).length} completed
                  </button>
               </div>
             )}
