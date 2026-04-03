@@ -29,7 +29,7 @@ function App() {
     localStorage.setItem('tasks', JSON.stringify(tasks));
   }, [tasks]);
 
-  const addTask = (text: string) => {
+  const addTask = (text: string, time?: string, location?: string, priority?: string) => {
     if (tasks.some(t => t.text.toLowerCase() === text.toLowerCase())) {
       setAlertMessage('This task already exists!');
       return;
@@ -39,8 +39,11 @@ function App() {
       id: Date.now(),
       text,
       completed: false,
+      time,
+      location,
+      priority
     };
-    setTasks([...tasks, newTask]);
+    setTasks([newTask, ...tasks]);
     setAlertMessage(null);
   };
 

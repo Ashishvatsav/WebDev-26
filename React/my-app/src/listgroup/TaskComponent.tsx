@@ -4,6 +4,9 @@ export interface Task {
   id: number;
   text: string;
   completed: boolean;
+  time?: string;
+  location?: string;
+  priority?: string;
 }
 
 interface Props {
@@ -74,6 +77,7 @@ const TaskComponent = ({ task, onToggle, onDelete, onEdit }: Props) => {
               />
             ) : (
               <h3 className="task-text">{task.text} 
+                {task.priority === 'High' && <span className="task-tag high-priority">🔥 High</span>}
                 {task.text.toLowerCase().includes('birthday') && <span className="task-tag">✨ AI Assist</span>}
                 {task.text.toLowerCase().includes('grocery') && <span className="task-flag">🚩</span>}
               </h3>
@@ -85,30 +89,30 @@ const TaskComponent = ({ task, onToggle, onDelete, onEdit }: Props) => {
       {!isEditing && (
         <div className="task-details">
           <p className="task-desc">
-             {task.text.includes('meeting') ? 'Chat about the project/topic.' : 
+             {task.text.toLowerCase().includes('meeting') ? 'Chat about the project/topic.' : 
              task.text.toLowerCase().includes('grocery') ? 'Make a quick run to pick up fresh...' :
-             task.text.includes('Gym') ? 'Arms and chest day! 💪' : 
-             task.text.includes('Birthday') ? "Time to celebrate!" : 
+             task.text.toLowerCase().includes('gym') ? 'Arms and chest day! 💪' : 
+             task.text.toLowerCase().includes('birthday') ? "Time to celebrate!" : 
              'Standard task description here.'}
           </p>
           
           <div className="task-meta-row">
-            <div className="task-meta-item">
-               <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14">
-                  <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-                  <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
-               </svg>
-               <span className="truncate">Suite 248 6737 Vesta Trace, Aleidaview, N...</span>
-            </div>
-            <div className="task-meta-item">
-               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-               <span>
-                 {task.text.includes('Gym') ? '09:00am - 09:45am' : 
-                  task.text.toLowerCase().includes('grocery') ? '10:00am - 11:30am' :
-                  task.text.includes('Birthday') ? 'All day' : 
-                  '08:15am - 08:30am'}
-               </span>
-            </div>
+            {task.location && (
+              <div className="task-meta-item">
+                 <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="14" height="14">
+                    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                    <circle cx="12" cy="10" r="3" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                 </svg>
+                 <span className="truncate">{task.location}</span>
+              </div>
+            )}
+            
+            {task.time && (
+              <div className="task-meta-item">
+                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                 <span>{task.time}</span>
+              </div>
+            )}
           </div>
         </div>
       )}

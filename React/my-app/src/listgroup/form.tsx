@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import '../App.css';
 
 interface Props {
   onAddTask: (text: string) => void;
